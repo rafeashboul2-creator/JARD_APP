@@ -1183,9 +1183,11 @@
 
     .pin-dots {
       display: flex;
-      gap: 16px;
-      margin-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
       direction: ltr;
+      min-height: 20px;
+      align-items: center;
     }
 
     .pin-dots.shake {
@@ -1199,8 +1201,8 @@
     }
 
     .pin-dot {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       border: 2px solid var(--border-strong);
       background: transparent;
@@ -1210,7 +1212,7 @@
     .pin-dot.filled {
       background: var(--accent);
       border-color: var(--accent);
-      transform: scale(1.1);
+      transform: scale(1.18);
     }
 
     .pin-dot.error {
@@ -1218,32 +1220,101 @@
       border-color: var(--danger);
     }
 
+    /* Android Material 3 Circular PIN Keypad */
     .pin-pad {
       display: grid;
-      grid-template-columns: repeat(3, 76px);
-      gap: 12px;
-      margin-top: 12px;
+      grid-template-columns: repeat(3, 78px);
+      gap: 14px 20px;
+      margin-top: 16px;
       direction: ltr;
+      justify-items: center;
     }
 
     .pin-key {
       width: 76px;
-      height: 60px;
-      border-radius: var(--radius-lg);
+      height: 76px;
+      border-radius: 50%;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      font-size: 22px;
-      font-weight: 700;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 1px;
       color: var(--text-primary);
+      cursor: pointer;
+      transition: transform 110ms var(--ease), background-color 120ms var(--ease), border-color 120ms var(--ease);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pin-key:active {
+      transform: scale(0.91);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .pin-key-num {
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .pin-key-abc {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--text-secondary);
+      line-height: 1;
+      text-transform: uppercase;
     }
 
     .pin-key.muted {
-      font-size: 14px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--text-secondary);
       background: var(--bg-elevated);
+    }
+
+    .pin-key.bio-key {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .pin-key.bio-key:active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .bio-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bio-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .bio-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 4px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 360px) {
+      .pin-pad { grid-template-columns: repeat(3, 68px); gap: 12px 14px; }
+      .pin-key { width: 68px; height: 68px; }
+      .pin-key-num { font-size: 24px; }
     }
 
     /* Toast */
@@ -1372,29 +1443,29 @@
     </div>
   </section>
 
-  <!-- Lock Screen -->
+  <!-- Lock Screen (Android Material 3 Style: Biometric + 6-Digit PIN) -->
   <section id="lockScreen" class="lock-screen" aria-label="شاشة القفل">
     <div class="lock-logo">
       <svg viewBox="0 0 24 24" class="icon icon-lg"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
     </div>
     <h1 class="lock-title">محلات لواء الدين</h1>
-    <p class="lock-sub">أدخل رمز القفل المكوّن من 4 أرقام</p>
+    <p id="lockSub" class="lock-sub">أدخل رمز القفل</p>
     <div id="pinDots" class="pin-dots" aria-hidden="true">
       <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
     </div>
     <div id="pinError" class="inline-error" role="alert"></div>
     <div id="pinPad" class="pin-pad">
-      <button type="button" class="pin-key tabular" data-key="1">1</button>
-      <button type="button" class="pin-key tabular" data-key="2">2</button>
-      <button type="button" class="pin-key tabular" data-key="3">3</button>
-      <button type="button" class="pin-key tabular" data-key="4">4</button>
-      <button type="button" class="pin-key tabular" data-key="5">5</button>
-      <button type="button" class="pin-key tabular" data-key="6">6</button>
-      <button type="button" class="pin-key tabular" data-key="7">7</button>
-      <button type="button" class="pin-key tabular" data-key="8">8</button>
-      <button type="button" class="pin-key tabular" data-key="9">9</button>
-      <button type="button" class="pin-key muted" data-key="clear">مسح</button>
-      <button type="button" class="pin-key tabular" data-key="0">0</button>
+      <button type="button" class="pin-key tabular" data-key="1"><span class="pin-key-num">1</span><span class="pin-key-abc">&nbsp;</span></button>
+      <button type="button" class="pin-key tabular" data-key="2"><span class="pin-key-num">2</span><span class="pin-key-abc">ABC</span></button>
+      <button type="button" class="pin-key tabular" data-key="3"><span class="pin-key-num">3</span><span class="pin-key-abc">DEF</span></button>
+      <button type="button" class="pin-key tabular" data-key="4"><span class="pin-key-num">4</span><span class="pin-key-abc">GHI</span></button>
+      <button type="button" class="pin-key tabular" data-key="5"><span class="pin-key-num">5</span><span class="pin-key-abc">JKL</span></button>
+      <button type="button" class="pin-key tabular" data-key="6"><span class="pin-key-num">6</span><span class="pin-key-abc">MNO</span></button>
+      <button type="button" class="pin-key tabular" data-key="7"><span class="pin-key-num">7</span><span class="pin-key-abc">PQRS</span></button>
+      <button type="button" class="pin-key tabular" data-key="8"><span class="pin-key-num">8</span><span class="pin-key-abc">TUV</span></button>
+      <button type="button" class="pin-key tabular" data-key="9"><span class="pin-key-num">9</span><span class="pin-key-abc">WXYZ</span></button>
+      <button id="pinBioKey" type="button" class="pin-key muted" data-key="clear" aria-label="مسح الأرقام">مسح</button>
+      <button type="button" class="pin-key tabular" data-key="0"><span class="pin-key-num">0</span><span class="pin-key-abc">+</span></button>
       <button type="button" class="pin-key muted" data-key="back" aria-label="حذف رقم">
         <svg viewBox="0 0 24 24" class="icon"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
       </button>
@@ -1680,7 +1751,7 @@
         </button>
       </div>
       <div style="text-align:center;font-size:11.5px;color:var(--text-muted);padding:8px 0 4px" class="tabular">
-        الإصدار v1.1.1 • يعمل دون إنترنت (PWA)
+        الإصدار v1.2.0 • يعمل دون إنترنت (PWA)
       </div>
     </div>
   </aside>
@@ -1909,6 +1980,9 @@
         theme: 'dark',
         pinHash,
         pinSalt,
+        pinLength: 4,
+        biometricCredential: null,
+        biometricAutoPrompt: true,
         updatedAt: nowIso()
       };
     }
@@ -3021,6 +3095,9 @@
         driver.getAll('snapshots')
       ]);
 
+      const safeSettings = settings
+        ? { ...settings, biometricCredential: null }
+        : settings;
       return {
         appId: SchemaModule.APP_ID,
         schemaVersion: SchemaModule.SCHEMA_VERSION,
@@ -3030,7 +3107,7 @@
           items: items.length,
           snapshots: snapshots.length
         },
-        payload: { settings, cycles, financials, items, snapshots }
+        payload: { settings: safeSettings, cycles, financials, items, snapshots }
       };
     }
 
@@ -3047,7 +3124,12 @@
         const salt = SchemaModule.generateSaltHex();
         migrated.payload.settings.pinSalt = salt;
         migrated.payload.settings.pinHash = await SchemaModule.hashPin(SchemaModule.DEFAULT_PIN, salt);
+        migrated.payload.settings.pinLength = 4;
+      } else if (!migrated.payload.settings.pinLength) {
+        migrated.payload.settings.pinLength = 4;
       }
+      // عدم نقل معرّف البصمة المرتبط بهاتف قديم عند استيراد نسخة احتياطية
+      migrated.payload.settings.biometricCredential = null;
 
       await driver.replaceAllAtomic(migrated.payload);
       driver.setPref(SchemaModule.PREF_KEYS.THEME, migrated.payload.settings.theme);
@@ -3249,13 +3331,83 @@
       emit(['lock', 'ui']);
     }
 
+    async function verifyCurrentPinOnly(pin) {
+      const s = state.domain.settings;
+      if (!s) return { ok: false, error: 'التطبيق لم يكتمل تحميله بعد.' };
+      const cleanPin = DomainLogic.normalizeDigits(pin).trim();
+      const candidateHash = await SchemaModule.hashPin(cleanPin, s.pinSalt);
+      if (candidateHash === s.pinHash) return { ok: true };
+      return { ok: false, error: 'رمز الـ PIN الحالي غير صحيح.' };
+    }
+
+    function unlockWithBiometric() {
+      const s = state.domain.settings;
+      if (!s || !s.biometricCredential || !s.biometricCredential.credentialId) {
+        return { ok: false, error: 'البصمة غير مفعّلة.' };
+      }
+      state.ui = { ...state.ui, isLocked: false };
+      emit(['lock', 'ui']);
+      return { ok: true };
+    }
+
+    async function saveBiometricCredential(credRecord, autoPrompt = true) {
+      return runWithLock('saveBiometric', async () => {
+        const s = state.domain.settings;
+        const updatedSettings = {
+          ...s,
+          biometricCredential: credRecord,
+          biometricAutoPrompt: Boolean(autoPrompt),
+          updatedAt: SchemaModule.nowIso()
+        };
+        await repository.saveSettings(updatedSettings);
+        state.domain = { ...state.domain, settings: updatedSettings };
+        markSaved();
+        emit(['settings', 'ui']);
+        notifyToast('success', 'تم تفعيل القفل بالبصمة بنجاح.');
+        return { ok: true };
+      });
+    }
+
+    async function removeBiometricCredential() {
+      return runWithLock('removeBiometric', async () => {
+        const s = state.domain.settings;
+        const updatedSettings = {
+          ...s,
+          biometricCredential: null,
+          updatedAt: SchemaModule.nowIso()
+        };
+        await repository.saveSettings(updatedSettings);
+        state.domain = { ...state.domain, settings: updatedSettings };
+        markSaved();
+        emit(['settings', 'ui']);
+        notifyToast('info', 'تم إلغاء ربط البصمة.');
+        return { ok: true };
+      });
+    }
+
+    async function setBiometricAutoPrompt(enabled) {
+      return runWithLock('setBiometricAutoPrompt', async () => {
+        const s = state.domain.settings;
+        const updatedSettings = {
+          ...s,
+          biometricAutoPrompt: Boolean(enabled),
+          updatedAt: SchemaModule.nowIso()
+        };
+        await repository.saveSettings(updatedSettings);
+        state.domain = { ...state.domain, settings: updatedSettings };
+        markSaved();
+        emit(['settings', 'ui']);
+        return { ok: true };
+      });
+    }
+
     async function changePin(oldPin, newPin) {
       return runWithLock('changePin', async () => {
         const s = state.domain.settings;
         const cleanOld = DomainLogic.normalizeDigits(oldPin).trim();
         const cleanNew = DomainLogic.normalizeDigits(newPin).trim();
-        if (!/^\d{4}$/.test(cleanNew)) {
-          return { ok: false, error: 'الرمز الجديد يجب أن يتكون من 4 أرقام بالضبط.' };
+        if (!/^\d{6}$/.test(cleanNew)) {
+          return { ok: false, error: 'الرمز الجديد يجب أن يتكون من 6 أرقام بالضبط.' };
         }
         const oldHash = await SchemaModule.hashPin(cleanOld, s.pinSalt);
         if (oldHash !== s.pinHash) {
@@ -3263,12 +3415,18 @@
         }
         const newSalt = SchemaModule.generateSaltHex();
         const newHash = await SchemaModule.hashPin(cleanNew, newSalt);
-        const updatedSettings = { ...s, pinSalt: newSalt, pinHash: newHash, updatedAt: SchemaModule.nowIso() };
+        const updatedSettings = {
+          ...s,
+          pinSalt: newSalt,
+          pinHash: newHash,
+          pinLength: 6,
+          updatedAt: SchemaModule.nowIso()
+        };
         await repository.saveSettings(updatedSettings);
         state.domain = { ...state.domain, settings: updatedSettings };
         markSaved();
         emit(['settings', 'ui']);
-        notifyToast('success', 'تم تغيير رمز القفل بنجاح.');
+        notifyToast('success', 'تم تحديث رمز القفل (6 أرقام) بنجاح.');
         return { ok: true };
       });
     }
@@ -3766,6 +3924,11 @@
         init,
         unlockWithPin,
         lockApp,
+        verifyCurrentPinOnly,
+        unlockWithBiometric,
+        saveBiometricCredential,
+        removeBiometricCredential,
+        setBiometricAutoPrompt,
         changePin,
         addItem,
         updateItem,
@@ -3816,6 +3979,7 @@
       menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
       lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
       unlock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+      fingerprint: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
       moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
       sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
       box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
@@ -3901,7 +4065,9 @@
     const $ = (id) => document.getElementById(id);
     const els = {
       lockScreen: $('lockScreen'),
+      lockSub: $('lockSub'),
       pinDots: $('pinDots'),
+      pinBioKey: $('pinBioKey'),
       pinError: $('pinError'),
       pinPad: $('pinPad'),
       headerTitle: $('headerTitle'),
@@ -4203,10 +4369,219 @@
       }
     }
 
-    // --- Lock Screen Logic (with Brute-Force Backoff) ---
+    // --- Native WebAuthn Biometric Engine (ECDSA P-256 Local Verification) ---
+    const BiometricEngine = (() => {
+      function bufToB64Url(buf) {
+        const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+      function b64UrlToBuf(str) {
+        const pad = '='.repeat((4 - (str.length % 4)) % 4);
+        const b64 = (str + pad).replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return bytes;
+      }
+      function derToP1363(derBytes, coordLen) {
+        const d = derBytes instanceof Uint8Array ? derBytes : new Uint8Array(derBytes);
+        if (d[0] !== 0x30) throw new Error('Invalid DER');
+        let offset = 2;
+        if (d[1] & 0x80) offset += (d[1] & 0x7f);
+        if (d[offset] !== 0x02) throw new Error('Invalid DER R');
+        const rLen = d[offset + 1];
+        const rBytes = d.slice(offset + 2, offset + 2 + rLen);
+        offset = offset + 2 + rLen;
+        if (d[offset] !== 0x02) throw new Error('Invalid DER S');
+        const sLen = d[offset + 1];
+        const sBytes = d.slice(offset + 2, offset + 2 + sLen);
+        const out = new Uint8Array(coordLen * 2);
+        const copyPart = (src, dest) => {
+          let s = src;
+          while (s.length > coordLen && s[0] === 0x00) s = s.slice(1);
+          if (s.length > coordLen) throw new Error('ECDSA overflow');
+          out.set(s, dest + (coordLen - s.length));
+        };
+        copyPart(rBytes, 0);
+        copyPart(sBytes, coordLen);
+        return out;
+      }
+
+      async function isSupported() {
+        if (!window.isSecureContext || !window.PublicKeyCredential || !navigator.credentials) return false;
+        if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== 'function') return false;
+        try {
+          return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+        } catch {
+          return false;
+        }
+      }
+
+      async function register(storeName) {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const userId = new Uint8Array(16);
+        crypto.getRandomValues(userId);
+        const hostname = window.location.hostname;
+        const rp = { name: storeName || 'محلات لواء الدين للأجهزة الكهربائية' };
+        if (hostname && hostname !== 'localhost' && !/^\d+\.\d+\.\d+\.\d+$/.test(hostname)) {
+          rp.id = hostname;
+        }
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp,
+            user: { id: userId, name: 'owner@jard.local', displayName: 'صاحب المحل' },
+            pubKeyCredParams: [
+              { type: 'public-key', alg: -7 },
+              { type: 'public-key', alg: -257 }
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required',
+              residentKey: 'preferred'
+            },
+            timeout: 60000,
+            attestation: 'none'
+          }
+        });
+        if (!cred || !cred.rawId) throw new Error('EMPTY_CRED');
+        let publicKeySpki = null;
+        let alg = -7;
+        if (cred.response && typeof cred.response.getPublicKey === 'function') {
+          try {
+            const spki = cred.response.getPublicKey();
+            if (spki) publicKeySpki = bufToB64Url(spki);
+            if (typeof cred.response.getPublicKeyAlgorithm === 'function') {
+              alg = cred.response.getPublicKeyAlgorithm() || -7;
+            }
+          } catch {}
+        }
+        return {
+          credentialId: bufToB64Url(cred.rawId),
+          publicKeySpki,
+          alg,
+          createdAt: new Date().toISOString()
+        };
+      }
+
+      async function verify(record) {
+        if (!record || !record.credentialId) throw new Error('NO_CRED');
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const expectedB64 = bufToB64Url(challenge);
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{
+              id: b64UrlToBuf(record.credentialId),
+              type: 'public-key',
+              transports: ['internal']
+            }],
+            userVerification: 'required',
+            timeout: 60000
+          }
+        });
+        if (!assertion || !assertion.response) throw new Error('EMPTY_ASSERTION');
+        const clientData = JSON.parse(new TextDecoder().decode(assertion.response.clientDataJSON));
+        if (clientData.type !== 'webauthn.get' || clientData.challenge !== expectedB64) {
+          throw new Error('CHALLENGE_MISMATCH');
+        }
+        const authData = new Uint8Array(assertion.response.authenticatorData);
+        if (authData.length < 37 || !(authData[32] & 0x01) || !(authData[32] & 0x04)) {
+          throw new Error('USER_NOT_VERIFIED');
+        }
+        if (record.publicKeySpki && record.alg === -7 && window.crypto && window.crypto.subtle) {
+          const clientHash = new Uint8Array(await crypto.subtle.digest('SHA-256', assertion.response.clientDataJSON));
+          const signedData = new Uint8Array(authData.length + clientHash.length);
+          signedData.set(authData, 0);
+          signedData.set(clientHash, authData.length);
+          const key = await crypto.subtle.importKey(
+            'spki',
+            b64UrlToBuf(record.publicKeySpki),
+            { name: 'ECDSA', namedCurve: 'P-256' },
+            false,
+            ['verify']
+          );
+          const rawSig = derToP1363(assertion.response.signature, 32);
+          const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, rawSig, signedData);
+          if (!ok) throw new Error('SIGNATURE_INVALID');
+        }
+        return true;
+      }
+
+      return { isSupported, register, verify };
+    })();
+
+    // --- Lock Screen Logic (Android Material 3 6-Digit PIN + Biometric + Brute-Force Backoff) ---
     let pinBuffer = '';
     let failedPinAttempts = 0;
     let pinCooldownUntil = 0;
+    let bioPromptInFlight = false;
+    let wasLockedState = false;
+    let renderedPinLen = 0;
+
+    function getActivePinLength() {
+      const s = store.getSnapshot().domain.settings;
+      return (s && s.pinLength === 6) ? 6 : 4;
+    }
+
+    function syncLockScreenUI() {
+      const s = store.getSnapshot().domain.settings;
+      const pinLen = getActivePinLength();
+      const hasBio = Boolean(s && s.biometricCredential && s.biometricCredential.credentialId);
+
+      if (renderedPinLen !== pinLen) {
+        renderedPinLen = pinLen;
+        els.pinDots.innerHTML = Array.from({ length: pinLen }, () => '<span class="pin-dot"></span>').join('');
+      }
+      if (els.lockSub) {
+        els.lockSub.textContent = hasBio
+          ? `استخدم البصمة أو أدخل رمز القفل (${pinLen} أرقام)`
+          : `أدخل رمز القفل المكوّن من ${pinLen} أرقام`;
+      }
+      if (els.pinBioKey) {
+        if (hasBio) {
+          els.pinBioKey.dataset.key = 'bio';
+          els.pinBioKey.className = 'pin-key bio-key';
+          els.pinBioKey.setAttribute('aria-label', 'فتح بالبصمة');
+          els.pinBioKey.innerHTML = iconHtml('fingerprint', 'icon icon-lg');
+        } else {
+          els.pinBioKey.dataset.key = 'clear';
+          els.pinBioKey.className = 'pin-key muted';
+          els.pinBioKey.setAttribute('aria-label', 'مسح الأرقام');
+          els.pinBioKey.textContent = 'مسح';
+        }
+      }
+      renderPinDots(false);
+    }
+
+    async function triggerBiometricUnlock() {
+      if (bioPromptInFlight) return;
+      const { domain, ui } = store.getSnapshot();
+      if (!ui.isLocked) return;
+      const cred = domain.settings && domain.settings.biometricCredential;
+      if (!cred || !cred.credentialId) return;
+
+      bioPromptInFlight = true;
+      els.pinError.textContent = '';
+      try {
+        await BiometricEngine.verify(cred);
+        failedPinAttempts = 0;
+        pinCooldownUntil = 0;
+        pinBuffer = '';
+        renderPinDots(false);
+        store.actions.unlockWithBiometric();
+      } catch (err) {
+        if (err && err.name !== 'NotAllowedError') {
+          els.pinError.textContent = 'تعذر التحقق بالبصمة — استخدم رمز القفل.';
+        }
+      } finally {
+        bioPromptInFlight = false;
+      }
+    }
 
     function renderPinDots(isError = false) {
       const dots = els.pinDots.querySelectorAll('.pin-dot');
@@ -4219,6 +4594,14 @@
     els.pinPad.addEventListener('click', async (e) => {
       const btn = e.target.closest('button[data-key]');
       if (!btn) return;
+
+      const key = btn.dataset.key;
+      if (key === 'bio') {
+        vibrate(12);
+        triggerBiometricUnlock();
+        return;
+      }
+
       const now = Date.now();
       if (now < pinCooldownUntil) {
         const secs = Math.ceil((pinCooldownUntil - now) / 1000);
@@ -4227,7 +4610,6 @@
         return;
       }
 
-      const key = btn.dataset.key;
       vibrate(10);
       els.pinError.textContent = '';
 
@@ -4241,11 +4623,12 @@
         renderPinDots();
         return;
       }
-      if (pinBuffer.length >= 4) return;
+      const targetLen = getActivePinLength();
+      if (pinBuffer.length >= targetLen) return;
       pinBuffer += key;
       renderPinDots();
 
-      if (pinBuffer.length === 4) {
+      if (pinBuffer.length === targetLen) {
         const res = await store.actions.unlockWithPin(pinBuffer);
         if (res.ok) {
           failedPinAttempts = 0;
@@ -4314,6 +4697,15 @@
       els.viewTableBtn.classList.toggle('active', domain.settings.viewMode === 'table');
 
       els.lockScreen.classList.toggle('hidden', !ui.isLocked);
+      syncLockScreenUI();
+      if (ui.isLocked && !wasLockedState) {
+        const hasBio = Boolean(domain.settings.biometricCredential && domain.settings.biometricCredential.credentialId);
+        const autoBio = domain.settings.biometricAutoPrompt !== false;
+        if (hasBio && autoBio) {
+          setTimeout(() => triggerBiometricUnlock(), 260);
+        }
+      }
+      wasLockedState = Boolean(ui.isLocked);
       els.trashCountBadge.textContent = String(store.getDeletedItems().length);
     }
 
@@ -5191,18 +5583,102 @@
           </div>
           <button id="saveGeneralSettings" class="btn btn-primary" style="margin-bottom:18px">حفظ بيانات المحل والشركاء</button>
 
-          <div class="section-label">تغيير رمز القفل (PIN من 4 أرقام)</div>
+          <div class="section-label">القفل ببصمة الهاتف الأصلية (WebAuthn)</div>
+          <div class="bio-card" id="bioSettingsCard">
+            <div class="bio-card-head">
+              <strong style="font-size:14px">البصمة / قفل الجهاز</strong>
+              <span id="bioStatusBadge" class="badge ${s.biometricCredential ? 'badge-success' : ''}" style="font-size:12px">
+                ${s.biometricCredential ? 'مفعّلة ✓' : 'غير مفعّلة'}
+              </span>
+            </div>
+            <div id="bioSettingsBody" style="font-size:12.5px;color:var(--text-secondary)">جاري فحص دعم الجهاز للبصمة...</div>
+          </div>
+
+          <div class="section-label">تغيير رمز القفل (PIN من 6 أرقام)</div>
+          ${(s.pinLength || 4) === 4 ? '<p style="margin:0 0 10px;font-size:12.5px;color:var(--accent)">رمزك الحالي مكوّن من 4 أرقام — يمكنك ترقيته الآن إلى 6 أرقام.</p>' : ''}
           <div class="form-group">
-            <label class="form-label">الرمز القديم</label>
-            <input id="pinOld" class="field-input ltr-input tabular" style="padding:0 12px" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+            <label class="form-label">الرمز الحالي (${s.pinLength || 4} أرقام)</label>
+            <input id="pinOld" class="field-input ltr-input tabular" style="padding:0 12px" type="password" inputmode="numeric" maxlength="6" placeholder="${'•'.repeat(s.pinLength || 4)}">
           </div>
           <div class="form-group">
-            <label class="form-label">الرمز الجديد (4 أرقام)</label>
-            <input id="pinNew" class="field-input ltr-input tabular" style="padding:0 12px" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+            <label class="form-label">الرمز الجديد (6 أرقام)</label>
+            <input id="pinNew" class="field-input ltr-input tabular" style="padding:0 12px" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
+          </div>
+          <div class="form-group">
+            <label class="form-label">تأكيد الرمز الجديد (6 أرقام)</label>
+            <input id="pinConfirm" class="field-input ltr-input tabular" style="padding:0 12px" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
             <div id="pinChangeErr" class="inline-error"></div>
           </div>
-          <button id="savePinBtn" class="btn btn-secondary">تحديث رمز القفل</button>
+          <button id="savePinBtn" class="btn btn-secondary">تحديث رمز القفل (6 أرقام)</button>
         `;
+
+        // Populate Biometric Settings Panel asynchronously
+        (async () => {
+          const bioBody = body.querySelector('#bioSettingsBody');
+          const bioBadge = body.querySelector('#bioStatusBadge');
+          if (!bioBody) return;
+          const supported = await BiometricEngine.isSupported();
+          const curSettings = store.getSnapshot().domain.settings;
+          const isLinked = Boolean(curSettings && curSettings.biometricCredential && curSettings.biometricCredential.credentialId);
+
+          if (!supported) {
+            bioBody.textContent = 'هذا الجهاز أو المتصفح لا يدعم البصمة المباشرة (تأكد من فتح التطبيق عبر HTTPS على هاتف يدعم البصمة).';
+            return;
+          }
+
+          if (isLinked) {
+            bioBadge.textContent = 'مفعّلة ✓';
+            bioBody.innerHTML = `
+              <div style="margin-bottom:8px">البصمة مربوطة بشريحة الأمان في هذا الهاتف (توقيع ECDSA P-256). يظل رمز الـ PIN متاحاً كبديل دائماً.</div>
+              <label class="bio-toggle-row" style="cursor:pointer">
+                <span style="color:var(--text-primary);font-weight:600">تشغيل البصمة تلقائياً عند القفل</span>
+                <input id="bioAutoChk" type="checkbox" ${curSettings.biometricAutoPrompt !== false ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)">
+              </label>
+              <button id="btnDisableBio" type="button" class="btn btn-danger" style="margin-top:10px">إلغاء ربط البصمة</button>
+            `;
+            bioBody.querySelector('#bioAutoChk').addEventListener('change', async (ev) => {
+              await store.actions.setBiometricAutoPrompt(ev.target.checked);
+              showToast({ type: 'info', message: ev.target.checked ? 'تم تفعيل الفتح التلقائي بالبصمة.' : 'تم إيقاف الفتح التلقائي بالبصمة.' });
+            });
+            bioBody.querySelector('#btnDisableBio').addEventListener('click', async () => {
+              await store.actions.removeBiometricCredential();
+              closeAllOverlays(true);
+            });
+          } else {
+            bioBadge.textContent = 'غير مفعّلة';
+            bioBody.innerHTML = `
+              <div style="margin-bottom:10px">أدخل رمز القفل الحالي للتأكيد، ثم اضغط لتسجيل بصمة هاتفك الأصلية.</div>
+              <div class="form-group" style="margin-bottom:8px">
+                <input id="bioPinVerify" class="field-input ltr-input tabular" style="padding:0 12px" type="password" inputmode="numeric" maxlength="6" placeholder="رمز القفل الحالي (${curSettings.pinLength || 4} أرقام)">
+                <div id="bioEnableErr" class="inline-error"></div>
+              </div>
+              <button id="btnEnableBio" type="button" class="btn btn-primary">${iconHtml('fingerprint')} تفعيل القفل بالبصمة</button>
+            `;
+            bioBody.querySelector('#btnEnableBio').addEventListener('click', async () => {
+              const pinVal = bioBody.querySelector('#bioPinVerify').value;
+              const errBox = bioBody.querySelector('#bioEnableErr');
+              const btn = bioBody.querySelector('#btnEnableBio');
+              errBox.textContent = '';
+              const check = await store.actions.verifyCurrentPinOnly(pinVal);
+              if (!check.ok) {
+                errBox.textContent = check.error;
+                return;
+              }
+              btn.disabled = true;
+              try {
+                const cred = await BiometricEngine.register(curSettings.storeName);
+                await store.actions.saveBiometricCredential(cred, true);
+                closeAllOverlays(true);
+              } catch (err) {
+                errBox.textContent = (err && err.name === 'NotAllowedError')
+                  ? 'تم إلغاء عملية البصمة.'
+                  : 'تعذر تسجيل البصمة على هذا الجهاز.';
+              } finally {
+                btn.disabled = false;
+              }
+            });
+          }
+        })();
 
         body.querySelector('#saveGeneralSettings').addEventListener('click', async () => {
           const storeName = body.querySelector('#setStoreName').value.trim();
@@ -5226,8 +5702,13 @@
         body.querySelector('#savePinBtn').addEventListener('click', async () => {
           const oldPin = body.querySelector('#pinOld').value;
           const newPin = body.querySelector('#pinNew').value;
+          const confirmPin = body.querySelector('#pinConfirm').value;
           const errEl = body.querySelector('#pinChangeErr');
           errEl.textContent = '';
+          if (newPin !== confirmPin) {
+            errEl.textContent = 'الرمز الجديد وتأكيده غير متطابقين.';
+            return;
+          }
           const res = await store.actions.changePin(oldPin, newPin);
           if (!res.ok) {
             errEl.textContent = res.error;
